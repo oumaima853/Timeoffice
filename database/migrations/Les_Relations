@@ -1,0 +1,41 @@
+********* il faut définir la relation quelque soit son type *************
+
+
+
+2 : relation    Many To Many  : 
+***** table employé  et réunions ( lézem nsala7ha  0..* de coté employé diag de classe  )
+
+ 
+
+3 : relation One To Many :
+
+
+*****  User " employé "  et Postes ======> OUI
+
+****** table postes / service   ======> OUI
+(  Chaque poste de "Docteur" dans un hôpital ne peut être attribué qu'à un seul service hospitalier à la fois. Par exemple, un médecin travaillant dans le "Service de Médecine" ne peut pas être également affecté au "Service de Chirurgie" en même temps. Chaque médecin est exclusivement lié à un service spécifique où il exerce ses fonctions.Cependant, chaque service peut comporter plusieurs postes de "Docteur". Cela signifie que le "Service de Médecine" peut avoir plusieurs médecins travaillant dans ce service en tant que "Docteur", et le même concept s'applique au "Service de Chirurgie". Il peut y avoir plusieurs médecins travaillant dans chaque service, mais chaque médecin est exclusivement associé à un seul service. )
+
+****  demande et employé    ======> OUI
+
+****  demande et type demande  ======> OUI
+
+**** User " employé "  et TypeEmployé  ======> OUI
+
+
+***** table employé  et congés   ======> OUI
+ ( e comprends mieux maintenant. Si deux employés différents demandent le même type de congé (c'est-à-dire qu'ils remplissent le même type de congé dans la même colonne de la table "congés"), alors chaque enregistrement dans la table "congés" est isolé les uns des autres. Chaque enregistrement représente un congé spécifique demandé par un employé spécifique, même s'ils demandent le même type de congé.Dans ce cas, la relation entre la table "congés" et la table "employé" reste une relation "one-to-many" (un-à-plusieurs). Chaque enregistrement dans la table "congés" est spécifique à un seul employé, ce qui correspond à la partie "one" de la relation. Mais un même employé peut demander plusieurs congés différents, ce qui correspond à la partie "many" de la relation.)
+
+**** Congés et TypeCongé    ======> OUI
+
+***** table employé  et absences ======> OUI
+( de meme pour congés )
+ 
+ **** User " employé " et Horaire   ======> OUI
+ ( Dans ce cas, vous avez une relation "one-to-many" entre la table "employé" et la table "horaire". Chaque employé peut avoir plusieurs horaires (par exemple, différents horaires pour différents jours de la semaine ou différentes périodes de l'année), mais chaque horaire est spécifique à un employé particulier.)
+
+***** table employé et Evenement ======> OUI
+ ( Si l'administrateur publie des événements pour tous les employés et que ces événements sont destinés à être visibles par tous les employés, alors vous n'avez pas nécessairement besoin d'ajouter une clé étrangère de l'employé dans la table des événements.
+
+)
+
+***** table employé et Notification  ????????????????????????

@@ -1,0 +1,2413 @@
+Rq : le fichier auth.php dans config permet de créer les guards et providers ==> définir combien d'utilisateures on a 
+
+1/ changer formulaire de register 
+
+2/ nshouf reset password ma7abesh ye5dem ! OK DONE 
+3/créer et organiser les redirection des pages ( voir en meme temps middelware )
+4/ nshouf 7kéyet el email lezmou yetb3ath de maniére dynamique lkol user 3al email mte3ou 
+
+***************////////////////////////*****************
+jQuery and Ajax is must even if you are working on Laravel or any other PHP framework
+ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ *****************//////////////////////***************
+concernant href ( pour un lien ) , il prend ça : "{{route(' name_route ')}}  " , sachant que 
+le name_route est le nom de la route specifique à ce lien dans web.php ( avec la methode ->name('....') )
+
+
+**************//////////////////////////****************
+kif n7eb ne5ou information spécifique men utilisateurs actuel nekteb haka : 
+{{ Auth::guard('nom_guard')->user()->champ }} , où :   nom_guard est le guard ( type ) de user actuel 
+                                                       champ est le nom de la colonne dans la bd ( information
+                                                       spécifique à récupérer )
+
+
+**************//////////////////////////****************
+pour upload un certificat :  
+<div class="form-group">
+                    <label for="exampleInputFile">File input</label>
+                    <div class="input-group">
+                      <div class="custom-file">
+                        <input type="file" class="custom-file-input" id="exampleInputFile">
+                        <label class="custom-file-label" for="exampleInputFile">Choose file</label>
+                      </div>
+                      <div class="input-group-append">
+                        <span class="input-group-text">Upload</span>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  *************////////////////*************
+*************///////////////**************
+
+!!!!!!!!!!!!!!!! ki n7eb ne5el 7aja men panel admin lte3 : !!!!!!!!!!!!!!!!!!!!!
+
+VOIR VEDIO 10 DE STACK DEVELLOPEL LARAVEL 10 dans youtube !!!!!!!!!
+
+1/ ouvrir index2.html  dans mon navigateur ( path : C:\xampp\AdminLTE-3.2.0 ) et choisir
+quelle chose je veut le faire ( na5tar el 7aja li n7eb na3mel kifha ) par exemple une formulaire
+ general.html  , je doit l'ouvrir dans vscode  ( path : C:\xampp\AdminLTE-3.2.0\pages\forms)
+2/ créer une view ( .blade.php )
+3/ copier tout le contenu de general.html dans nouveau view créer 
+4/ supprimer le <!-- main content > .... <!end main content -->  de nouveau view 
+5/ remplacer le main content supprimé précédemment par le main content de general.html dans nouveau view  
+6/ créer la route et le controller et la méthode pour la nouveau view 
+7/ voir le nouveau view et choisir ou supprimé le contenu que je veut à partir de main content 
+dans nouveau view
+
+
+
+
+
+
+
+
+///////////////////////***************************///////////////////////
+
+
+
+
+
+// Initialisation de $imageName , peut utiliser avec congé ........
+
+
+     $imageName = $data['current_image'] ?? '';
+
+     // Traitement de l'image si téléchargée
+     if ($request->hasFile('admin_image')) {
+         $imageFile = $request->file('admin_image');
+         
+         if ($imageFile->isValid()) {
+             // Générer un nom unique pour l'image
+             $extension = $imageFile->getClientOriginalExtension();
+             $imageName = time() . '.' . $extension;
+
+             // Chemin de stockage de l'image
+             $imagePath = 'admin/images/photos/' . $imageName;
+
+             // Utilisation d'Intervention/Image pour redimensionner l'image
+             Image::make($imageFile)
+                 ->resize(300, 300) // Redimensionner l'image (facultatif)
+                 ->save($imagePath); // Enregistrer l'image au chemin spécifié
+
+             // Supprimer l'image précédente si elle existe
+             if (!empty($data['current_image'])) {
+                 Storage::delete('admin/images/photos/' . $data['current_image']);
+             }
+         }
+     }
+
+
+
+
+
+
+/////////////////////***************************/////////////////////////// */
+
+contient des select ( liste déroulente ), peut utiliser avec congé ........
+
+
+@extends('admin.layout.layout')
+
+@section('content')
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Advanced Form</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">Advanced Form</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <!-- SELECT2 EXAMPLE -->
+        <div class="card card-default">
+          <div class="card-header">
+            <h3 class="card-title">Select2 (Default Theme)</h3>
+
+            <div class="card-tools">
+              <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+              </button>
+              <button type="button" class="btn btn-tool" data-card-widget="remove">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Minimal</label>
+                  <select class="form-control select2" style="width: 100%;">
+                    <option selected="selected">Alabama</option>
+                    <option>Alaska</option>
+                    <option>California</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+                <div class="form-group">
+                  <label>Disabled</label>
+                  <select class="form-control select2" disabled="disabled" style="width: 100%;">
+                    <option selected="selected">Alabama</option>
+                    <option>Alaska</option>
+                    <option>California</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+              </div>
+              <!-- /.col -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Multiple</label>
+                  <select class="select2" multiple="multiple" data-placeholder="Select a State" style="width: 100%;">
+                    <option>Alabama</option>
+                    <option>Alaska</option>
+                    <option>California</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+                <div class="form-group">
+                  <label>Disabled Result</label>
+                  <select class="form-control select2" style="width: 100%;">
+                    <option selected="selected">Alabama</option>
+                    <option>Alaska</option>
+                    <option disabled="disabled">California (disabled)</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <h5>Custom Color Variants</h5>
+            <div class="row">
+              <div class="col-12 col-sm-6">
+                <div class="form-group">
+                  <label>Minimal (.select2-danger)</label>
+                  <select class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;">
+                    <option selected="selected">Alabama</option>
+                    <option>Alaska</option>
+                    <option>California</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+              </div>
+              <!-- /.col -->
+              <div class="col-12 col-sm-6">
+                <div class="form-group">
+                  <label>Multiple (.select2-purple)</label>
+                  <div class="select2-purple">
+                    <select class="select2" multiple="multiple" data-placeholder="Select a State" data-dropdown-css-class="select2-purple" style="width: 100%;">
+                      <option>Alabama</option>
+                      <option>Alaska</option>
+                      <option>California</option>
+                      <option>Delaware</option>
+                      <option>Tennessee</option>
+                      <option>Texas</option>
+                      <option>Washington</option>
+                    </select>
+                  </div>
+                </div>
+                <!-- /.form-group -->
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+          </div>
+          <!-- /.card-body -->
+          <div class="card-footer">
+            Visit <a href="https://select2.github.io/">Select2 documentation</a> for more examples and information about
+            the plugin.
+          </div>
+        </div>
+        <!-- /.card -->
+
+        <!-- SELECT2 EXAMPLE -->
+        <div class="card card-default">
+          <div class="card-header">
+            <h3 class="card-title">Select2 (Bootstrap4 Theme)</h3>
+
+            <div class="card-tools">
+              <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+              </button>
+              <button type="button" class="btn btn-tool" data-card-widget="remove">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Minimal</label>
+                  <select class="form-control select2bs4" style="width: 100%;">
+                    <option selected="selected">Alabama</option>
+                    <option>Alaska</option>
+                    <option>California</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+                <div class="form-group">
+                  <label>Disabled</label>
+                  <select class="form-control select2bs4" disabled="disabled" style="width: 100%;">
+                    <option selected="selected">Alabama</option>
+                    <option>Alaska</option>
+                    <option>California</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+              </div>
+              <!-- /.col -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label>Multiple</label>
+                  <select class="select2bs4" multiple="multiple" data-placeholder="Select a State"
+                          style="width: 100%;">
+                    <option>Alabama</option>
+                    <option>Alaska</option>
+                    <option>California</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+                <div class="form-group">
+                  <label>Disabled Result</label>
+                  <select class="form-control select2bs4" style="width: 100%;">
+                    <option selected="selected">Alabama</option>
+                    <option>Alaska</option>
+                    <option disabled="disabled">California (disabled)</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+          </div>
+          <!-- /.card-body -->
+          <div class="card-footer">
+            Visit <a href="https://select2.github.io/">Select2 documentation</a> for more examples and information about
+            the plugin.
+          </div>
+        </div>
+        <!-- /.card -->
+
+        <div class="card card-default">
+          <div class="card-header">
+            <h3 class="card-title">Bootstrap Duallistbox</h3>
+
+            <div class="card-tools">
+              <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                <i class="fas fa-minus"></i>
+              </button>
+              <button type="button" class="btn btn-tool" data-card-widget="remove">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <div class="row">
+              <div class="col-12">
+                <div class="form-group">
+                  <label>Multiple</label>
+                  <select class="duallistbox" multiple="multiple">
+                    <option selected>Alabama</option>
+                    <option>Alaska</option>
+                    <option>California</option>
+                    <option>Delaware</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Washington</option>
+                  </select>
+                </div>
+                <!-- /.form-group -->
+              </div>
+              <!-- /.col -->
+            </div>
+            <!-- /.row -->
+          </div>
+          <!-- /.card-body -->
+          <div class="card-footer">
+            Visit <a href="https://github.com/istvan-ujjmeszaros/bootstrap-duallistbox#readme">Bootstrap Duallistbox</a> for more examples and information about
+            the plugin.
+          </div>
+        </div>
+        <!-- /.card -->
+
+        <div class="row">
+          <div class="col-md-6">
+
+            <div class="card card-danger">
+              <div class="card-header">
+                <h3 class="card-title">Input masks</h3>
+              </div>
+              <div class="card-body">
+                <!-- Date dd/mm/yyyy -->
+                <div class="form-group">
+                  <label>Date masks:</label>
+
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                    </div>
+                    <input type="text" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask>
+                  </div>
+                  <!-- /.input group -->
+                </div>
+                <!-- /.form group -->
+
+                <!-- Date mm/dd/yyyy -->
+                <div class="form-group">
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                    </div>
+                    <input type="text" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="mm/dd/yyyy" data-mask>
+                  </div>
+                  <!-- /.input group -->
+                </div>
+                <!-- /.form group -->
+
+                <!-- phone mask -->
+                <div class="form-group">
+                  <label>US phone mask:</label>
+
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    </div>
+                    <input type="text" class="form-control" data-inputmask='"mask": "(999) 999-9999"' data-mask>
+                  </div>
+                  <!-- /.input group -->
+                </div>
+                <!-- /.form group -->
+
+                <!-- phone mask -->
+                <div class="form-group">
+                  <label>Intl US phone mask:</label>
+
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    </div>
+                    <input type="text" class="form-control"
+                           data-inputmask="'mask': ['999-999-9999 [x99999]', '+099 99 99 9999[9]-9999']" data-mask>
+                  </div>
+                  <!-- /.input group -->
+                </div>
+                <!-- /.form group -->
+
+                <!-- IP mask -->
+                <div class="form-group">
+                  <label>IP mask:</label>
+
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="fas fa-laptop"></i></span>
+                    </div>
+                    <input type="text" class="form-control" data-inputmask="'alias': 'ip'" data-mask>
+                  </div>
+                  <!-- /.input group -->
+                </div>
+                <!-- /.form group -->
+
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+
+            <div class="card card-info">
+              <div class="card-header">
+                <h3 class="card-title">Color & Time Picker</h3>
+              </div>
+              <div class="card-body">
+                <!-- Color Picker -->
+                <div class="form-group">
+                  <label>Color picker:</label>
+                  <input type="text" class="form-control my-colorpicker1">
+                </div>
+                <!-- /.form group -->
+
+                <!-- Color Picker -->
+                <div class="form-group">
+                  <label>Color picker with addon:</label>
+
+                  <div class="input-group my-colorpicker2">
+                    <input type="text" class="form-control">
+
+                    <div class="input-group-append">
+                      <span class="input-group-text"><i class="fas fa-square"></i></span>
+                    </div>
+                  </div>
+                  <!-- /.input group -->
+                </div>
+                <!-- /.form group -->
+
+                <!-- time Picker -->
+                <div class="bootstrap-timepicker">
+                  <div class="form-group">
+                    <label>Time picker:</label>
+
+                    <div class="input-group date" id="timepicker" data-target-input="nearest">
+                      <input type="text" class="form-control datetimepicker-input" data-target="#timepicker"/>
+                      <div class="input-group-append" data-target="#timepicker" data-toggle="datetimepicker">
+                          <div class="input-group-text"><i class="far fa-clock"></i></div>
+                      </div>
+                      </div>
+                    <!-- /.input group -->
+                  </div>
+                  <!-- /.form group -->
+                </div>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+
+          </div>
+          <!-- /.col (left) -->
+          <div class="col-md-6">
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Date picker</h3>
+              </div>
+              <div class="card-body">
+                <!-- Date -->
+                <div class="form-group">
+                  <label>Date:</label>
+                    <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                        <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                        <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Date and time -->
+                <div class="form-group">
+                  <label>Date and time:</label>
+                    <div class="input-group date" id="reservationdatetime" data-target-input="nearest">
+                        <input type="text" class="form-control datetimepicker-input" data-target="#reservationdatetime"/>
+                        <div class="input-group-append" data-target="#reservationdatetime" data-toggle="datetimepicker">
+                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.form group -->
+                <!-- Date range -->
+                <div class="form-group">
+                  <label>Date range:</label>
+
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text">
+                        <i class="far fa-calendar-alt"></i>
+                      </span>
+                    </div>
+                    <input type="text" class="form-control float-right" id="reservation">
+                  </div>
+                  <!-- /.input group -->
+                </div>
+                <!-- /.form group -->
+
+                <!-- Date and time range -->
+                <div class="form-group">
+                  <label>Date and time range:</label>
+
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text"><i class="far fa-clock"></i></span>
+                    </div>
+                    <input type="text" class="form-control float-right" id="reservationtime">
+                  </div>
+                  <!-- /.input group -->
+                </div>
+                <!-- /.form group -->
+
+                <!-- Date and time range -->
+                <div class="form-group">
+                  <label>Date range button:</label>
+
+                  <div class="input-group">
+                    <button type="button" class="btn btn-default float-right" id="daterange-btn">
+                      <i class="far fa-calendar-alt"></i> Date range picker
+                      <i class="fas fa-caret-down"></i>
+                    </button>
+                  </div>
+                </div>
+                <!-- /.form group -->
+              </div>
+                <div class="card-footer">
+                  Visit <a href="https://getdatepicker.com/5-4/">tempusdominus </a> for more examples and information about
+                  the plugin.
+                </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+
+            <!-- iCheck -->
+            <div class="card card-success">
+              <div class="card-header">
+                <h3 class="card-title">iCheck Bootstrap - Checkbox &amp; Radio Inputs</h3>
+              </div>
+              <div class="card-body">
+                <!-- Minimal style -->
+                <div class="row">
+                  <div class="col-sm-6">
+                    <!-- checkbox -->
+                    <div class="form-group clearfix">
+                      <div class="icheck-primary d-inline">
+                        <input type="checkbox" id="checkboxPrimary1" checked>
+                        <label for="checkboxPrimary1">
+                        </label>
+                      </div>
+                      <div class="icheck-primary d-inline">
+                        <input type="checkbox" id="checkboxPrimary2">
+                        <label for="checkboxPrimary2">
+                        </label>
+                      </div>
+                      <div class="icheck-primary d-inline">
+                        <input type="checkbox" id="checkboxPrimary3" disabled>
+                        <label for="checkboxPrimary3">
+                          Primary checkbox
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <!-- radio -->
+                    <div class="form-group clearfix">
+                      <div class="icheck-primary d-inline">
+                        <input type="radio" id="radioPrimary1" name="r1" checked>
+                        <label for="radioPrimary1">
+                        </label>
+                      </div>
+                      <div class="icheck-primary d-inline">
+                        <input type="radio" id="radioPrimary2" name="r1">
+                        <label for="radioPrimary2">
+                        </label>
+                      </div>
+                      <div class="icheck-primary d-inline">
+                        <input type="radio" id="radioPrimary3" name="r1" disabled>
+                        <label for="radioPrimary3">
+                          Primary radio
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Minimal red style -->
+                <div class="row">
+                  <div class="col-sm-6">
+                    <!-- checkbox -->
+                    <div class="form-group clearfix">
+                      <div class="icheck-danger d-inline">
+                        <input type="checkbox" checked id="checkboxDanger1">
+                        <label for="checkboxDanger1">
+                        </label>
+                      </div>
+                      <div class="icheck-danger d-inline">
+                        <input type="checkbox" id="checkboxDanger2">
+                        <label for="checkboxDanger2">
+                        </label>
+                      </div>
+                      <div class="icheck-danger d-inline">
+                        <input type="checkbox" disabled id="checkboxDanger3">
+                        <label for="checkboxDanger3">
+                          Danger checkbox
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <!-- radio -->
+                    <div class="form-group clearfix">
+                      <div class="icheck-danger d-inline">
+                        <input type="radio" name="r2" checked id="radioDanger1">
+                        <label for="radioDanger1">
+                        </label>
+                      </div>
+                      <div class="icheck-danger d-inline">
+                        <input type="radio" name="r2" id="radioDanger2">
+                        <label for="radioDanger2">
+                        </label>
+                      </div>
+                      <div class="icheck-danger d-inline">
+                        <input type="radio" name="r2" disabled id="radioDanger3">
+                        <label for="radioDanger3">
+                          Danger radio
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Minimal red style -->
+                <div class="row">
+                  <div class="col-sm-6">
+                    <!-- checkbox -->
+                    <div class="form-group clearfix">
+                      <div class="icheck-success d-inline">
+                        <input type="checkbox" checked id="checkboxSuccess1">
+                        <label for="checkboxSuccess1">
+                        </label>
+                      </div>
+                      <div class="icheck-success d-inline">
+                        <input type="checkbox" id="checkboxSuccess2">
+                        <label for="checkboxSuccess2">
+                        </label>
+                      </div>
+                      <div class="icheck-success d-inline">
+                        <input type="checkbox" disabled id="checkboxSuccess3">
+                        <label for="checkboxSuccess3">
+                          Success checkbox
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <!-- radio -->
+                    <div class="form-group clearfix">
+                      <div class="icheck-success d-inline">
+                        <input type="radio" name="r3" checked id="radioSuccess1">
+                        <label for="radioSuccess1">
+                        </label>
+                      </div>
+                      <div class="icheck-success d-inline">
+                        <input type="radio" name="r3" id="radioSuccess2">
+                        <label for="radioSuccess2">
+                        </label>
+                      </div>
+                      <div class="icheck-success d-inline">
+                        <input type="radio" name="r3" disabled id="radioSuccess3">
+                        <label for="radioSuccess3">
+                          Success radio
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /.card-body -->
+              <div class="card-footer">
+                Many more skins available. <a href="https://bantikyan.github.io/icheck-bootstrap/">Documentation</a>
+              </div>
+            </div>
+            <!-- /.card -->
+
+            <!-- Bootstrap Switch -->
+            <div class="card card-secondary">
+              <div class="card-header">
+                <h3 class="card-title">Bootstrap Switch</h3>
+              </div>
+              <div class="card-body">
+                <input type="checkbox" name="my-checkbox" checked data-bootstrap-switch>
+                <input type="checkbox" name="my-checkbox" checked data-bootstrap-switch data-off-color="danger" data-on-color="success">
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col (right) -->
+        </div>
+        <!-- /.row -->
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card card-default">
+              <div class="card-header">
+                <h3 class="card-title">bs-stepper</h3>
+              </div>
+              <div class="card-body p-0">
+                <div class="bs-stepper">
+                  <div class="bs-stepper-header" role="tablist">
+                    <!-- your steps here -->
+                    <div class="step" data-target="#logins-part">
+                      <button type="button" class="step-trigger" role="tab" aria-controls="logins-part" id="logins-part-trigger">
+                        <span class="bs-stepper-circle">1</span>
+                        <span class="bs-stepper-label">Logins</span>
+                      </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#information-part">
+                      <button type="button" class="step-trigger" role="tab" aria-controls="information-part" id="information-part-trigger">
+                        <span class="bs-stepper-circle">2</span>
+                        <span class="bs-stepper-label">Various information</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="bs-stepper-content">
+                    <!-- your steps content here -->
+                    <div id="logins-part" class="content" role="tabpanel" aria-labelledby="logins-part-trigger">
+                      <div class="form-group">
+                        <label for="exampleInputEmail1">Email address</label>
+                        <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputPassword1">Password</label>
+                        <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                      </div>
+                      <button class="btn btn-primary" onclick="stepper.next()">Next</button>
+                    </div>
+                    <div id="information-part" class="content" role="tabpanel" aria-labelledby="information-part-trigger">
+                      <div class="form-group">
+                        <label for="exampleInputFile">File input</label>
+                        <div class="input-group">
+                          <div class="custom-file">
+                            <input type="file" class="custom-file-input" id="exampleInputFile">
+                            <label class="custom-file-label" for="exampleInputFile">Choose file</label>
+                          </div>
+                          <div class="input-group-append">
+                            <span class="input-group-text">Upload</span>
+                          </div>
+                        </div>
+                      </div>
+                      <button class="btn btn-primary" onclick="stepper.previous()">Previous</button>
+                      <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /.card-body -->
+              <div class="card-footer">
+                Visit <a href="https://github.com/Johann-S/bs-stepper/#how-to-use-it">bs-stepper documentation</a> for more examples and information about the plugin.
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+        <!-- /.row -->
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card card-default">
+              <div class="card-header">
+                <h3 class="card-title">Dropzone.js <small><em>jQuery File Upload</em> like look</small></h3>
+              </div>
+              <div class="card-body">
+                <div id="actions" class="row">
+                  <div class="col-lg-6">
+                    <div class="btn-group w-100">
+                      <span class="btn btn-success col fileinput-button">
+                        <i class="fas fa-plus"></i>
+                        <span>Add files</span>
+                      </span>
+                      <button type="submit" class="btn btn-primary col start">
+                        <i class="fas fa-upload"></i>
+                        <span>Start upload</span>
+                      </button>
+                      <button type="reset" class="btn btn-warning col cancel">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Cancel upload</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="col-lg-6 d-flex align-items-center">
+                    <div class="fileupload-process w-100">
+                      <div id="total-progress" class="progress progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progress-bar progress-bar-success" style="width:0%;" data-dz-uploadprogress></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="table table-striped files" id="previews">
+                  <div id="template" class="row mt-2">
+                    <div class="col-auto">
+                        <span class="preview"><img src="data:," alt="" data-dz-thumbnail /></span>
+                    </div>
+                    <div class="col d-flex align-items-center">
+                        <p class="mb-0">
+                          <span class="lead" data-dz-name></span>
+                          (<span data-dz-size></span>)
+                        </p>
+                        <strong class="error text-danger" data-dz-errormessage></strong>
+                    </div>
+                    <div class="col-4 d-flex align-items-center">
+                        <div class="progress progress-striped active w-100" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                          <div class="progress-bar progress-bar-success" style="width:0%;" data-dz-uploadprogress></div>
+                        </div>
+                    </div>
+                    <div class="col-auto d-flex align-items-center">
+                      <div class="btn-group">
+                        <button class="btn btn-primary start">
+                          <i class="fas fa-upload"></i>
+                          <span>Start</span>
+                        </button>
+                        <button data-dz-remove class="btn btn-warning cancel">
+                          <i class="fas fa-times-circle"></i>
+                          <span>Cancel</span>
+                        </button>
+                        <button data-dz-remove class="btn btn-danger delete">
+                          <i class="fas fa-trash"></i>
+                          <span>Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /.card-body -->
+              <div class="card-footer">
+                Visit <a href="https://www.dropzonejs.com">dropzone.js documentation</a> for more examples and information about the plugin.
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+        <!-- /.row -->
+      </div>
+      <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+
+@endsection
+
+
+///////////////////******************////////////////////////// */
+
+dans add/edit cms page , je peut utiliser cette upload file pour congé ... !!!!!!!!! !!!!!!!!!! 
+<div class="form-group">
+                    <label for="exampleInputFile">File input</label>
+                    <div class="input-group">
+                      <div class="custom-file">
+                        <input type="file" class="custom-file-input" id="exampleInputFile">
+                        <label class="custom-file-label" for="exampleInputFile">Choose file</label>
+                      </div>
+                      <div class="input-group-append">
+                        <span class="input-group-text">Upload</span>
+                      </div>
+                    </div>
+                  </div>
+
+
+
+
+
+
+ ///////////////////******************////////////////////////// */
+
+ @if (Auth::guard('employe')->check() && Auth::guard('employe')->user())
+           Welcome<strong> {{ Auth::guard('employe')->user()->nom ?? '' }} 
+           ( {{ Auth::guard('employe')->user()->prenom ?? '' }}) </strong>
+      @endif
+      
+      
+
+      <!-- Pour icone active ou inactive -->
+                       <!-- @if($page['status']==1)
+                          <a class ="updateCmsPageStatus" id="page-{{ $page['id'] }}" page_id ="{{ $page['id'] }}" style='color:#3f6ed3' href ="javascript:void(0)">
+                            <i class ="fas fa-toggle-on" status ="Active"></i>
+                          </a> -->
+                       <!-- @else
+                          <a class ="updateCmsPageStatus" id="page-{{ $page['id']}}"  page_id ="{{ $page['id'] }}"  style="color:grey" href ="javascript:void(0)">
+                            <i class ="fas fa-toggle-off" status ="Inactive"></i>
+                          </a>  -->
+                        @endif
+                        &nbsp; &nbsp;
+                        <a  style='color:#3f6ed3;' href="{{url('admin/add-edit-cms-page/'.$page['id']) }}" > <i class="fas fa-edit"></i> </a>
+                        &nbsp; &nbsp; 
+                           <!-- !!!! ici si record cha,ge alors recordid change aussi concernant sweetAlert confirm delete !!! -->
+                        <a  style='color:#3f6ed3;' class="confirmDelete" name="CMS Page" title="Delete CMS Page" href ="javascript:void(0)" record="cms-page" recordid="{{$page['id']}}" <?php //href="{{url('admin/delete-cms-page/'.$page['id']) }}"?> > <i class="fas fa-trash"></i> </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        public function gestionEmploye(Request $request , $id=null){
+    //Highlight Current Open Module
+    Session::put('active_page', 'gestion-employe');
+
+    //ici typeEmploye correspond la méthode de la relation one to many entre les table employe et type_employe dans le modéle employe 
+    $allEmployes = Employe::with('typeEmploye')->where('est_admin','false')->get();
+   
+                         //tester si id existe alors edit sinon create!!
+        if($id==""){
+            $title = "Add employe";
+            $employe = new Employe;
+            $message ="employe Added Successfully";
+        }else{
+            $title ="Edit employe";
+            $employe =Employe::find($id);
+            $message ="employe updated Successfully";
+        }
+
+        $typeEmployes = TypeEmploye::all();
+        $postes = Poste::with('service')->get();
+
+        if($request->isMethod('post')){
+            $data = $request->all();
+            $selectedTypeEmploye = $request->input('type'); // Replace 'type_employe' with your actual dropdown name
+            $selectedPoste = $request->input('poste_service'); // Replace 'poste' with your actual dropdown name
+          // echo "<pre>"; print_r($data);  die;
+
+// Définir les règles de validation
+$rules = [
+    'nom' => 'required|string|max:255',
+    'prenom' => 'required|string|max:255',
+    'num' => 'required|numeric|digits:8',
+    'adresse' => 'required|string|max:255',
+    'date_naissance' => 'required|date|before:today',
+    'date_arrivée' => 'required|date|before:today',
+    'email' => 'required|email|max:255',
+    'type' => 'required',
+    'poste_service' => 'required',
+];
+  
+    // Définir les messages d'erreur personnalisés
+    $customMessages = [
+    'nom.required' => 'Le nom est obligatoire.',
+    'prenom.required' => 'Le prénom est obligatoire.',
+    'num.required' => 'Le numéro de téléphone est obligatoire.',
+    'adresse.required' => 'L\'adresse est obligatoire.',
+    'date_naissance.required' => 'La date de naissance est obligatoire.',
+    'date_naissance.before' => 'La date de naissance doit être avant aujourd\'hui.',
+    'date_arrivée.required' => 'La date d\'arrivée est obligatoire.',
+    'date_arrivée.before' => 'La date d\'arrivée doit être avant aujourd\'hui.',
+    'email.required' => 'L\'email est obligatoire.',
+    'email.email' => 'Veuillez entrer une adresse e-mail valide.',
+    'num.digits' => 'Veuillez entrer un numéro de téléphone de 8 chiffres.',
+    'type.required' => 'Le type d\'employe est obligatoire.',
+    'poste_service.required' => 'Le service et poste sont obligatoires.',
+
+      ];
+  
+     // Valider les données entrantes
+     $this->validate($request, $rules, $customMessages);
+
+
+        //create
+        if($id==""){
+            //tester si email existe ou non 
+            $employeCount = Employe::where('email',$data['email'])->count();
+            if($employeCount>0){
+                return redirect()->back()->with('error_message','employe déjà existe !');
+            }
+           
+        }
+
+        //ajouter employe // update employe
+        $employe->nom = $data['nom'];
+        $employe->prenom = $data['prenom'];
+        $employe->num_tel = $data['num'];
+        $employe->adresse = $data['adresse'];
+        $employe->date_naissance = $data['date_naissance'];
+        $employe->date_arrivé = $data['date_arrivée'];
+        if($id==""){
+        $employe->email = $data['email'];
+        }
+        $employe->type_employe_id = $selectedTypeEmploye;
+        $employe->poste_id = $selectedPoste;
+        $employe->est_admin = false;
+        $employe->save();
+        return redirect('admin/gestion-employe')->with('success_message',$message);
+    }
+
+
+
+
+
+
+
+
+
+
+
+     return view('admin.gestionEmploye.gestion_employe')->with(compact('allEmployes','title','employe' , 'typeEmployes','postes'));
+}
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+////////////demander un congé : 
+
+@if ($errors->any())
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Oops...',
+            html: {!! json_encode($errors->all()) !!}
+        });
+    </script>
+@endif
+
+ <!-- pour le error message de formulaire -->
+ @if(session('error_message'))
+                   <script>
+                       Swal.fire({
+                           icon: 'error',
+                           title: 'Error!',
+                           text: '{{ session('error_message') }}',
+                           showConfirmButton: false,
+                           timer: 3000 // Ferme automatiquement l'alerte après 3 secondes
+                                  });
+                     </script>
+                 @endif
+
+<form name="employeForm" id="employeForm"  action="{{url('employe/gestion-conges') }}"   method="post" enctype="multipart/form-data">
+    {{ csrf_field() }}
+    <div class="modal fade text-left" id="ModalAddConge" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">{{$title}}</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                <div class="row">
+                            <div class="col-md-6">
+                                
+
+                                <div class="container">
+                                <div class="form-group">
+                                <label for="type"> Type de congé</label>
+                                <select class="form-control" id="type" name="type_conge">
+                                    <option disabled selected>choisissez le type de congé</option>
+                                    @foreach ($typeConges as $typeConge)
+                                        <option value="{{ $typeConge->nom_conge }}"  @if(!empty($conge) && $conge->type_conge_id == $typeConge->id) selected @endif  >{{ $typeConge->nom_conge }}</option>
+                                    @endforeach
+                                </select>
+                                </div>
+                                 </div>
+
+                                
+                               
+                                 <div class="form-group"  >
+                                <label for="photo">Certificat médicale</label>
+                                <input type="file" class="form-control-file" id="photo_medicale" name="photo_medicale" style=" background-color: #666 ; " >
+                                
+                                @if(!empty($conge->photo))
+                
+                               <a target="_blank" href="{{url('admin/images/photos/'. $conge->photo)}}">View photo</a>    
+                                <input type="hidden" name="current_image" value="{{ $conge->photo }}">                
+                                 @endif
+                                  </div>
+                        
+
+                                      
+                                <div class="form-group">
+                                    <label for="date_debut">Date debut de congé</label>
+                                    <input type="date" class="form-control" id="date_debut" name="date_debut"   style="background-color: #666;" @if(!empty($conge['date_debut'])) value="{{$conge['date_debut']}}" @endif >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="date_fin">Date fin de congé</label>
+                                    <input type="date" class="form-control" id="date_fin" name="date_fin" style="background-color: #666;"  @if(!empty($conge['date_fin'])) value="{{$conge['date_fin']}}" @endif   >
+                                </div>
+
+                                <div class="form-group" >
+                                    <label for="nbr">nombre de jours à prendre</label>
+                                    <input type="number" class="form-control" id="nbr" name="nbr" placeholder="Entrer le nombre de jours que vous voulez prendre" @if(!empty($conge['nbr_jours'])) value="{{$conge['nbr_jours']}}" @endif  >
+                                </div>
+
+                                <div class="form-group">
+                                      <label for="raison">Raison</label>
+                                       <textarea class="form-control" rows="3" id="raison" name="raison" placeholder="Enter le raison"> @if(!empty($conge['raison'])){{$conge['raison']}}@endif </textarea>
+                                  </div>
+
+                                 
+                            </div>
+                        </div>
+                
+
+
+
+
+
+
+
+
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+
+
+
+
+<!-- Notifications Dropdown Menu -->
+<li class="nav-item dropdown">
+    <a class="nav-link" data-toggle="dropdown" href="#">
+        <i class="far fa-bell"></i>
+        <span class="badge badge-warning navbar-badge">{{ Auth::guard('admin')->user()->unreadNotifications->count() }}</span>
+    </a>
+    
+    <!-- Contenu des notifications -->
+    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+        <!-- Titre des notifications -->
+        <span class="dropdown-item dropdown-header">{{ Auth::guard('admin')->user()->unreadNotifications->count() }} Notifications</span>
+
+        <!-- Liste des notifications -->
+        @foreach (Auth::guard('admin')->user()->unreadNotifications as $notification)
+            <div class="notification-box">
+                <div class="row">
+                    <div class="col-lg-3 col-sm-3 text-center">
+                        <img src="{{ Storage::url('employe/images/photos/'.$notification->data['demandeur_photo']) }}" class="w-50 rounded-circle">
+                    </div>
+                    <div class="col-lg-8 col-sm-8 col-8">
+                        <strong class="text-info">{{ $notification->data['demandeur_nom'] }} - {{ $notification->data['demandeur_prenom'] }}</strong>
+                        <!-- Contenu de la notification -->
+                       
+                        <small class="text-warning">{{ $notification->created_at->format('d.m.Y, H:i') }}</small>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+
+        <!-- Pied de page de l'icône de notification -->
+        <a href="#" class="dropdown-item dropdown-footer">Voir toutes les notifications</a>
+    </div>
+</li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@foreach (Auth::guard('admin')->user()->unreadNotifications as $notification)
+            <li class="notification-box">
+              <div class="row">
+                <div class="col-lg-3 col-sm-3 text-center">
+                  <img src="{{ Storage::url('employe/images/photos/'.$notification->data['demandeur_photo']) }}" class="w-50 rounded circle"   >
+                </div>
+                <div class="col-lg-8 col-sm-8 col-8">
+                  <strong class="text-info">{{$notification->data['demandeur_nom']}}-{{$notification->data['demandeur_prenom']}}</strong>
+                </div>
+                <div>
+                  hgfejjjkkkkkkkkkkkkkkkkkkkkkkkk
+                </div>
+                <small class="text-warning">52.214.1200,15:00</small>
+                </div>
+                </div>
+
+          @endforeach
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@foreach (Auth::guard('admin')->user()->unreadNotifications as $notification)
+  <?php
+    $employeeId = $notification->data['demandeur'];
+    $employee = App\Models\Employe::find($employeeId);
+    $employeeName = $employee ? $employee->nom : 'Unknown Employee';
+  ?>
+  <a href="#" class="dropdown-item">
+    <i class="fas fa-envelope mr-2"></i>  <h5>{{ $employeeName }} </h5>  <p class="text-muted mb-0">{{ $notification->created_at->diffForHumans() }}</p>
+  </a>
+
+  @endforeach
+
+
+
+
+<div class="dropdown-divider"></div>
+
+@foreach (Auth::guard('admin')->user()->unreadNotifications as $notification)
+
+    <a href="#" class="dropdown-item">
+      <strong>{{ $notification->data['demandeur'] }}</strong>
+      <span class="float-right text-muted text-sm">{{ $notification->created_at->diffForHumans() }}</span>
+    </a>
+  @endforeach
+
+<div class="dropdown-divider"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+public function AbsencesNotifications(Request $request)
+    {
+        // Récupérer toutes les notifications d'absences de l'utilisateur actuellement authentifié
+         $notifications = Auth::user()->notifications()->where('type', 'App\Notifications\DemanderAbsence')->whereIn('data->statut', ['en_attente', 'refusé'])->get();
+
+        return view('employe.absences.absences_notifications')->with(compact('notifications'));
+
+    }
+
+
+
+
+
+
+
+
+    @extends('employe.layout.layout')
+
+@section('content')
+
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0"> remplacer un employé</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active">remplacer un employé</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+
+                 <!-- pour le success message de formulaire -->
+                 @if(session('success_message'))
+                   <script>
+                       Swal.fire({
+                           icon: 'success',
+                           title: 'Success!',
+                           text: '{{ session('success_message') }}',
+                           showConfirmButton: false,
+                           timer: 3000 // Ferme automatiquement l'alerte après 3 secondes
+                                  });
+                     </script>
+                 @endif
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">remplacer un employé</h3>
+
+              </div>
+              <div class="card-body">
+                <table id="cmspages" class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                       <th>Demandeur</th>
+                      <th>nombre de jours</th>
+                      <th>période d'absence</th>
+                      <th>date debut</th>
+                      <th>date fin</th>
+
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @foreach($notifications as $notification)
+                    <tr>
+                      <td>{{ $notification->data['demandeur_nom'] }}</td>
+                      <td>{{ $notification->data['nbr_jours'] }}</td>
+                      <td>{{ $notification->data['periode'] }}</td>
+                      <td>{{ $notification->data['date_debut'] }}</td>
+                      
+                      <td>@if (isset($notification->data['date_fin']))
+            {{ $notification->data['date_fin'] }}
+        @else
+            - (Non fournie) - 
+        @endif</td>
+                      <td>
+                       
+                               <!--ajax avec alert et url vers une methode dans controller pour envoyer la notification , , et le absence_id pour le récupérer dans ajax et l'utiliser dans la méthode  -->
+                      <a href="#" class="btn btn-sm btn-warning mr-1 DemandeRemplacer" absence_id="{{ $notification->data['absence_id'] }}" ><i class="fas fa-edit"></i> Remplacer </a>  
+        &nbsp; 
+       
+
+
+
+
+
+
+
+                      </td>
+                    </tr>
+                    @endforeach
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+</div>
+
+
+
+
+
+
+@endsection
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@if (isset($absence->date_fin))
+            {{ $absence->date_fin}}
+        @else
+            - (Non fournie) - 
+        @endif
+
+
+
+
+
+
+
+
+
+        public function demandeRemplacementNotifications(Request $request)
+    {
+        // Récupérer toutes les notifications d'absences de l'utilisateur actuellement authentifié
+        $notifications = Auth::guard('admin')->user()->notifications()->where('type', 'App\Notifications\DemandeRemplacementAbsence')->where('data->statut', 'en_attente')->get();
+        
+
+        return view('admin.absences.absences_remplacement_notifications')->with(compact('notifications'));
+    }
+
+
+
+    @extends('admin.layout.layout')
+
+@section('content')
+
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+          </div>
+          <div class="col-sm-6">
+          <a style="background-color: #4CAF50; color: white; max-width: 180px; float:right; display: inline-block;" href="{{route('employe.liste-absences')}}" class="btn btn-block btn-primary"   > Liste des absences </a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+
+                 <!-- pour le success message de formulaire -->
+                 @if(session('success_message'))
+                   <script>
+                       Swal.fire({
+                           icon: 'success',
+                           title: 'Success!',
+                           text: '{{ session('success_message') }}',
+                           showConfirmButton: false,
+                           timer: 3000 // Ferme automatiquement l'alerte après 3 secondes
+                                  });
+                     </script>
+                 @endif
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Demandes des remplacements des absences</h3>
+                
+
+              </div>
+              <div class="card-body">
+                <table id="cmspages" class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                    <th>nom de remplaceur</th>
+                    <th>prenom de remplaceur</th>
+
+                    <th>nom de demandeur</th>
+                    <th>nombre de jours</th>
+                    <th>période d'absence</th>
+                    <th>Actions</th>
+
+                    
+                    </tr>
+                  </thead>
+                  <tbody>
+                  @foreach($notifications as $notification)
+                    <tr>
+                      <td>{{ $notification->data['remplaceur_nom'] }}</td>
+                      <td>{{ $notification->data['remplaceur_prenom'] }}</td>
+                      <td>{{ $notification->data['demandeur_nom'] }}</td>
+                      <td>{{ $notification->data['nbr_jours'] }}</td>
+                      <td>{{ $notification->data['periode'] }}</td>
+
+
+                     
+                      <td>
+                       
+                               
+                      <a href="javascript:void(0)" class="btn btn-sm btn-success mr-1 AccepterRemplacementAbsenceStatut" absence_id="{{ $notification->data['absence_id'] }}" absence_status="approuvé" > Accepter </a>  
+        &nbsp;  &nbsp;   
+
+        <a href="javascript:void(0)" class="btn btn-sm btn-danger mr-1 RefuserRemplacementAbsenceStatut" absence_id="{{ $notification->data['absence_id'] }}" absence_status="refusé" > Refuser </a>  
+
+        
+
+
+
+
+
+
+
+
+                      </td>
+                    </tr>
+                    @endforeach
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+
+
+
+
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+@endsection
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+      document.addEventListener('DOMContentLoaded', function() {
+        
+        const calendarEl = document.getElementById('calendar')
+        const events = <?php echo json_encode($events); ?>; // Access events from controller
+        $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: 'dayGridMonth',
+          headerToolbar: {
+               left: 'prev,next today', 
+               center: 'title', 
+               right:'dayGridMonth,timeGridWeek,timeGridDay'
+
+                          },
+            
+             events: events.map((event) => ({ // Use map to create event objects
+            title: event.title,
+            start: event.start,
+            end: event.end,
+            // Add other event properties if needed (optional)
+          })), // Pass array of event objects
+
+          
+
+          selectable: true,
+          select: function(start, end, allDays){
+            //afficher le modal
+            $('#EventModal').modal('toggle');  
+            //ajouter un evenement    
+            $('#saveBtn').click(function() {
+                //récupérer le titre et date debut et fin lorsque je click sur une case
+                        var title = $('#title').val();
+                        var start_date = moment(start).format('YYYY-MM-DD');
+                        var end_date = moment(end).format('YYYY-MM-DD');
+                       // console.log(start_date)
+                       //passer ces données vers le controller à travers l'url 
+                       $.ajax({
+                            url:"{{ route('admin.ajouter-horaires') }}",
+                            type:"POST",
+                            dataType:'json',
+                            data:{ title, start_date, end_date  },
+                            success:function(response)
+                            {
+                                  console.log(response)
+                               
+
+                            },
+                            error:function(error)
+                            {
+                                if(error.responseJSON.errors) {
+                                    $('#titleError').html(error.responseJSON.errors.title);
+                                }
+                            },
+                        });
+
+
+
+
+
+                    });
+
+        
+        
+        
+        
+        }
+
+
+
+
+
+
+        });
+        calendar.render()
+      })
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+public function gestionHoraires()
+    {
+        $events = Event::all();
+
+        // Add ID to each event object
+        $events = $events->map(function ($event) {
+            return [
+                'id' => $event->id, // Add the ID property
+                'title' => $event->title,
+                'start' => $event->start,
+                'end' => $event->end,
+                // Add other event properties if needed (optional)
+            ];
+        });
+    
+
+
+
+        return view('admin.horaires.gestion_horaires')->with(compact('events'));
+    }
+
+
+
+
+
+
+
+
+
+
+    if(confirm('Are you sure want to remove it')){
+    $.ajax({
+        url:"{{ route('admin.delete-horaires', '') }}" +'/'+ id,
+        type:"DELETE",
+        dataType:'json',
+        success:function(response)
+        {
+          //alert(response);
+          // Check if info.calendar exists before accessing it
+        
+          info.event.remove(response); // Use info.calendar for v6
+        
+           
+        },
+        error:function(error)
+        {
+            console.log(error)
+        },
+    });
+}
+
+
+
+
+
+
+
+
+
+
+ <!-- Modal -->
+ <div class="modal fade" id="EventModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Booking title</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" class="form-control" id="title">
+          <span id="titleError" class="text-danger"></span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="saveBtn" class="btn btn-primary">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- modal-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  
+  const calendarEl = document.getElementById('calendar')
+  const events = <?php echo json_encode($events); ?>; // Access events from controller
+  $.ajaxSetup({
+          headers: {
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+          }
+      });
+
+
+  const calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: 'dayGridMonth',
+    headerToolbar: {
+         left: 'prev,next today', 
+         center: 'title', 
+         right:'dayGridMonth,timeGridWeek,timeGridDay'
+
+                    },
+      
+       events: events.map((event) => ({ // Use map to create event objects
+      id : event.id,
+      title: event.title,
+      start: event.start,
+      end: event.end,
+      color: event.color,
+      
+
+      // Add other event properties if needed (optional)
+    })), // Pass array of event objects
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Sidebar Menu -->
+      <nav class="mt-2">
+
+          <!-- pour settings -->
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+                   
+               <!-- Lien du tableau de bord -->
+               <li class="nav-item">
+                   <a href="{{url('admin/gestion-horaires')}}" class="nav-link {{ Session::get('active_page') == 'dashboard' ? 'active' : '' }}">
+                   <i class="nav-icon fas fa-calendar-alt"></i>
+                   <p>Horaires </p>
+                   </a>
+               </li>
+             
+              <!-- Settings -->
+               <li class="nav-item menu-open">
+                  <a href="#" class="nav-link  {{ (Session::get('active_page') == 'update-password' || Session::get('active_page') == 'update-details') ? 'active' : '' }}">
+             
+                  <i class="nav-icon fas fa-tachometer-alt"></i>
+                  <p>Settings<i class="right fas fa-angle-left"></i></p>
+                  </a>
+            
+                  <ul class="nav nav-treeview">
+           
+              <!-- Lien de mise à jour du mot de passe -->
+                <li class="nav-item">
+                  <a href="{{route('admin.update-password')}}" class="nav-link {{ Session::get('active_page') == 'update-password' ? 'active' : '' }}">
+                  <i class="nav-icon far fa-circle text-danger"></i>
+                  <p>Update  Password</p>
+                  </a>
+               </li>
+              
+               <!-- Lien de mise à jour des détails -->
+              <li class="nav-item">
+                <a href="{{route('admin.update-details')}}" class="nav-link {{ Session::get('active_page') == 'update-details' ? 'active' : '' }}">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Update  Details</p>
+                </a>
+              </li>
+               <!-- Lien de mise à jour des détails -->
+               <li class="nav-item">
+                <a href="{{route('admin.gestion-employe')}}" class="nav-link {{ Session::get('active_page') == 'gestion-employe' ? 'active' : '' }}">
+                  <i class=" nav-icon fas fa-users"></i>
+                  <p>Gestion des Employes</p>
+                </a>
+              </li>
+             
+            </ul>
+
+          <!-- pour demandes -->
+
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          
+            <li class="nav-item menu-open">
+            <a href="#" class="nav-link active">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>Demandes<i class="right fas fa-angle-left"></i></p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="{{route('admin.demande-conges')}}" class="nav-link active">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Congés</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="{{route('admin.demande-absences')}}" class="nav-link ">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Absences</p>
+                </a>
+              </li>
+             
+            </ul>
+
+          </li>
+          
+         
+          
+         
+         
+          
+        </ul>
+      </nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+
+          <!-- pour settings -->
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+                   
+               <!-- Lien du tableau de bord -->
+               <li class="nav-item">
+                   <a href="{{url('employe/horaires')}}" class="nav-link {{ Session::get('active_page') == 'dashboard' ? 'active' : '' }}">
+                   <i class="nav-icon fas fa-th"></i>
+                   <p>Horaires </p>
+                   </a>
+               </li>
+             
+              <!-- Settings -->
+               <li class="nav-item menu-open">
+                  <a href="#" class="nav-link  {{ (Session::get('active_page') == 'update-password' || Session::get('active_page') == 'update-details') ? 'active' : '' }}">
+             
+                  <i class="nav-icon fas fa-tachometer-alt"></i>
+                  <p>Settings<i class="right fas fa-angle-left"></i></p>
+                  </a>
+            
+                  <ul class="nav nav-treeview">
+           
+              <!-- Lien de mise à jour du mot de passe -->
+                <li class="nav-item">
+                  <a href="{{route('employe.update-password-employe')}}" class="nav-link {{ Session::get('active_page') == 'update-password' ? 'active' : '' }}">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Update  Password</p>
+                  </a>
+               </li>
+              
+               <!-- Lien de mise à jour des détails -->
+              <li class="nav-item">
+                <a href="{{route('employe.update-details-employe')}}" class="nav-link {{ Session::get('active_page') == 'update-details' ? 'active' : '' }}">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Update  Details</p>
+                </a>
+              </li>
+             
+            </ul>
+
+          <!-- pour demandes -->
+
+            
+
+
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          
+            <li class="nav-item menu-open">
+            <a href="#" class="nav-link active">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>Congés<i class="right fas fa-angle-left"></i></p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="{{route('employe.gestion-conges')}}" class="nav-link active">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>CRUD congés</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="{{route('employe.suivre-statut-conges')}}" class="nav-link active">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Suivre état des congés</p>
+                </a>
+              </li>
+              
+             
+            </ul>
+
+
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          
+            <li class="nav-item menu-open">
+            <a href="#" class="nav-link active">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>Absences<i class="right fas fa-angle-left"></i></p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="{{route('employe.gestion-absences')}}" class="nav-link active">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>CRUD absences</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="{{route('employe.liste-absence')}}" class="nav-link active">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>liste des absences</p>
+                </a>
+              </li>
+              
+             
+            </ul>
+
+
+          </li>
+         
+         
+         
+         
+          
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OptiSoins</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="{{  url('admin/plugins/fontawesome-free/css/all.min.css')  }}">
+  <!-- icheck bootstrap -->
+  <link rel="stylesheet" href="{{  url('admin/plugins/icheck-bootstrap/icheck-bootstrap.min.css')  }}">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{{  url('admin/css/adminlte.min.css')  }}">
+</head>
+<body class="hold-transition login-page">
+<div class="login-box">
+  <!-- /.login-logo -->
+  <div class="card card-outline card-primary">
+    <div class="card-header text-center">
+      <a  class="h1"><b>OptiSoins</b></a>
+    </div>
+    <div class="card-body">
+      <p class="login-box-msg">Soignez le temps de vos équipes pour mieux soigner vos patients</p>
+        
+       <!-- pour la validation de formulaire -->
+       @if ($errors->any())
+            <div class="alert alert-danger">
+               <ul>
+                    @foreach ($errors->all() as $error)
+                   <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+       @endif 
+
+       <!-- pour le mesage de validation de formulaire -->
+       @if (Session::has('error_message'))
+             <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                 <strong>Error:</strong> {{(Session::get('error_message'))}}
+                 <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                 <span aria-hidden="true">&times;</span>
+                 </button>
+             </div>
+        @endif
+
+      <form action="{{ route('login') }}" method="POST">
+      
+      @csrf
+        <div class="input-group mb-3">
+          <input name="email" type="email" class="form-control" placeholder="Email"  
+           @if( isset( $_COOKIE["email"] ))  value="{{ $_COOKIE["email"] }}" @endif required="" >
+             
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-envelope"></span>
+            </div>
+          </div>
+        </div>
+        <div class="input-group mb-3">
+          <input name="password" type="password" class="form-control" placeholder="Password" 
+          @if( isset( $_COOKIE["password"] ))  value="{{ $_COOKIE["password"] }}" @endif  required="">
+              
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-lock"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-8">
+            <div class="icheck-primary">
+              <input type="checkbox" id="remember" name="remember">
+              <label for="remember">
+                Remember Me
+              </label>
+            </div>
+          </div>
+          <!-- /.col -->
+          <div class="col-4">
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </div>
+          <!-- /.col -->
+        </div>
+      </form>
+
+
+     
+      
+      <!-- /.social-auth-links -->
+
+     
+    </div>
+    <!-- /.card-body -->
+  </div>
+  <!-- /.card -->
+</div>
+<!-- /.login-box -->
+
+<!-- jQuery -->
+<script src="{{  url('admin/plugins/jquery/jquery.min.js')  }}"></script>
+<!-- Bootstrap 4 -->
+<script src="{{  url('admin/plugins/bootstrap/js/bootstrap.bundle.min.js')  }}"></script>
+<!-- AdminLTE App -->
+<script src="{{  url('admin/js/adminlte.min.js')  }}"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+public function fetchColleagues(Request $request)
+    {
+      $start = $request->eventStart;
+      $end = $request->eventEnd;
+
+      $employe = auth()->user()->id ;
+
+     
+
+    // nhar kemel w nafs service
+      $eventCollegues = Event::where('start', $start)->where('end', $end)
+      ->where('employe_id','!=', $employe)
+        ->where('end', $end)
+        ->with('employe')
+        ->get(); // S'assurer qu'il n'y a pas de doublons;
+    
+      return response()->json($eventCollegues);
+    }
